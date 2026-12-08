@@ -1,3 +1,142 @@
+
+@import url('https://fonts.google.com/specimen/Merriweather');
+
+:root {
+    --background : #000000;
+    --card-background : #151A1B;
+    --secondary-background : #251c22;
+    --primary-text : #c3c3c3;
+    --secondary-text : #9877a5;
+    --accent : #5fbdb8;
+    --accent-hover : #7b5d92;
+    --accent-add-button : #e706e3ae;
+    --border : #660080; 
+}
+
+* {
+    margin : 0;
+    padding : 0;
+    box-sizing : border-box;
+}
+
+body {
+    background-color : var(--background);
+    color : var(--primary-text);
+    font-family :'Merriweather', sans-serif;
+}
+
+.site-header {
+    display : flex;
+    justify-content : space-between;
+    align-items : center;
+    padding : 22px 8%;
+    background-color : var(--background);
+    border-bottom : 1px solid var(--border);
+}
+
+.logo {
+    align-items : left;
+    color : var(--primary-text);
+    font-size : 25px;
+    font-weight : bold;
+    text-decoration : none;
+}
+
+.logo:hover {
+    color : var(--accent-hover);
+    transition : 0.3s ease;
+}
+
+.navigation {
+    display : flex;
+    gap : 12px;
+}
+
+.navigation button {
+    background : transparent;
+    border : 1px solid transparent;
+    color : var(--secondary-text);
+    padding : 10px 16px;
+    border-radius : 6px;
+    font-size : 14px;
+    cursor : pointer;
+    transition : 0.7s ease;
+}
+
+.navigation button:hover {
+    color : var(--primary-text);
+    background-color : var(--card-background);
+}
+
+.navigation .nav-link-active {
+    color : var(--accent-hover);
+    background-color : rgba(34, 183, 241, 0.12);
+    border : 1px solid var(--border);
+}
+
+@media (max-width : 600px) {
+    .site-header {
+        flex-direction : column;
+        gap : 18px;
+        padding : 20px;
+    }
+    .navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: warp;
+    }
+}
+
+main {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 55px 30px;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    margin-bottom: 25px;
+}
+
+#projects-section h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-top : 12px;
+    border-radius : 2px;
+}
+
+#search-input, #language-filter, #sort-select {
+    background-color: var(--card-background);
+    color : var(--primary-text);
+    border : 1px solid var(--border);
+    border-radius : 6px;
+    padding : 11px 13px;
+    font-size : 14px;
+    outline : none;
+    transition : border-color 1s ease;
+}
+
+#search-input {
+    width : 260px;
+}
+
+#search-input::placeholder {
+    color : var(--secondary-text);
+}
+
+#search-input:focus, #language-filter:focus, #sort-selection:focus {
+    border-color : var(--accent);
+}
+
+#language-filter, #sort-select {
+    cursor : pointer;
+}
+
 .page-section {
     display : none;
 }
@@ -13,12 +152,18 @@
     margin-top : 30px;
 }
 
-.project-card {
+.project-card, .study-card {
     padding : 20px;
-    border : 1px solid #444;
+    border : 1px solid var(--border);
     border-radius : 10px;
-    background-color: #1e1e1e;
-    color : white;
+    background-color: var(--card-background);
+    color : var(--primary-text);
+    transition : transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover, .study-card:hover {
+    transform : translateY(-4px);
+    border-color : var(--accent);
 }
 
 .project-card h3 {
@@ -26,8 +171,15 @@
 }
 
 .project-card a {
-    color : #61dafb;
-    text-decoration : none;
+    display : inline-block;
+    margin-top : 15px;
+    color : var(--accent-hover);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.project-card a:hover {
+    color : var(--primary-text);
 }
 
 #studies-container {
@@ -37,21 +189,109 @@
     margin-top : 30px;
 }
 
-.study-card {
-    padding : 20px;
-    border : 1px solid #444;
-    border-radius : 20px;
-    background-color: #1e1e1e;
-    color : white;
-}
-
 .study-card h3 {
     margin-top: 0;
 }
 
 .study-card button {
+    margin-top : 15px;
     padding : 8px 15px;
-    border : none;
+    border : 1px solid var(--border);
     border-radius : 5px;
+    background-color: var(--secondary-background);
+    color : var(--primary-text);
     cursor : pointer;
+}
+
+.study-card button:hover {
+    background-color : var(--accent);
+}
+
+#studies-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin-top: 25px;
+}
+
+#studies-form input, #studies-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color : var(--card-background);
+    color: var(--primary-text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.5s ease;
+}
+
+#studies-form input:focus, #studies-form textarea:focus {
+    border-color: var(--accent);
+}
+
+#studies-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#studies-form input::placeholder, #studies-form textarea::placeholder {
+    color : var(--secondary-text);
+}
+
+#studies-form button {
+    align-self: flex-start;
+    padding: 11px 24px;
+    background-color: var(--accent-add-button);
+    color: var(--primary-text);
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.5s ease;
+}
+
+#studies-form button:hover {
+    background-color: var(--accent-hover);
+}
+
+.study-card button {
+    background-color: transparent;
+    border: 1px solid #8B4545;
+    color : #D98989;
+    transition: 0.2s ease;
+}
+
+.study-card button:hover {
+    background-color: #8B4545;
+    color: white;
+}
+
+#projects-section > p {
+    margin-top : 20px;
+    color : var(--secondary-text);
+    font-size: 14px;
+}
+
+#studies-section > h2 {
+    margin-bottom : 10px;
+}
+
+#studies-container {
+    margin-top: 35px;
+}
+
+.project-card h3, .study-card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.project-card p, .study-card p {
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
 }
