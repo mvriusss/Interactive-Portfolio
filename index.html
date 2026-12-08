@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang = "ro">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content="width = device-width, initial-scale = 1.0">
+    <title>Interactive Portfolio</title>
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+    <header class = "site-header">
+        <a class = "logo" href = "#">MariusG</a>
+        <nav class = "navigation">
+            <button class = "nav-link-active"
+                    type = "button"
+                    data-section = "projects-section">
+                Projects    
+            </button>
+
+            <button class = "nav-link"
+                    type = "button"
+                    data-section = "studies-section">
+                Studies & Experience    
+            </button>
+        </nav>
+    </header>
+    <main>
+        <section id = "projects-section" class = "page-section active">
+            <h2>My Projects</h2>
+            <input type = "text"
+                   id = "search-input"
+                   placeholder="Search by name">
+            <select id = "language-filter">
+                <option value = "All">All Languages</option>
+            </select>
+
+            <select id = "sort-select">
+                <option value = "newest">Newest First</option>
+                <option value = "oldest">Oldest First</option>
+            </select>
+            <p id = "projects-message"></p>
+            <div id = "projects-container"></div>
+        </section>
+        <section id = "studies-section" class = "page-section">
+            <h2>Studies & Experience</h2>
+            <form id = "studies-form">
+                <input type = "text"
+                       id = "institution-input"
+                       placeholder = "University / Company"
+                       required>
+                <input type = "text"
+                       id = "period-input"
+                       placeholder = "Period"
+                       required>
+                <textarea id = "description-input"
+                          placeholder = "Description"
+                          required></textarea>
+                <button type = "submit">Add</button>
+            </form>
+            <div id = "studies-container"></div>
+        </section>
+    </main>
+    <script src = "script.js"></script>
+</body>
+</html>
